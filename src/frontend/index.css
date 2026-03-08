@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Mona Sans (Display/Headings) ── */
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/assets/fonts/MonaSans[wdth,wght].woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Cabinet Grotesk (Body) ── */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk[wght].woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* BERSERK dark theme — primary */
+    --background: 0.088 0.012 272;
+    --foreground: 0.98 0 0;
+
+    --card: 0.115 0.015 272;
+    --card-foreground: 0.98 0 0;
+
+    --popover: 0.115 0.015 272;
+    --popover-foreground: 0.98 0 0;
+
+    /* CTA / primary: orange-red #FF4500 */
+    --primary: 0.62 0.22 37;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.15 0.02 272;
+    --secondary-foreground: 0.98 0 0;
+
+    --muted: 0.18 0.015 272;
+    --muted-foreground: 0.65 0 0;
+
+    --accent: 0.62 0.22 37;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Success green #28A745 */
+    --success: 0.59 0.17 145;
+    --success-foreground: 0.98 0 0;
+
+    --border: 0.98 0 0 / 10%;
+    --input: 0.98 0 0 / 12%;
+    --ring: 0.62 0.22 37;
+
+    --chart-1: 0.62 0.22 37;
+    --chart-2: 0.59 0.17 145;
+    --chart-3: 0.65 0.15 200;
+    --chart-4: 0.70 0.19 60;
+    --chart-5: 0.55 0.20 300;
+
+    --sidebar: 0.115 0.015 272;
+    --sidebar-foreground: 0.98 0 0;
+    --sidebar-primary: 0.62 0.22 37;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.15 0.02 272;
+    --sidebar-accent-foreground: 0.98 0 0;
+    --sidebar-border: 0.98 0 0 / 10%;
+    --sidebar-ring: 0.62 0.22 37;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Mona Sans", system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ── Scroll animations ── */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.fade-in-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Countdown digits ── */
+.countdown-digit {
+  font-family: "Mona Sans", monospace;
+  font-weight: 900;
+  font-size: 3.75rem;
+  line-height: 1;
+  color: oklch(var(--primary));
+  letter-spacing: -0.04em;
+  display: block;
+}
+
+/* ── Countdown box ── */
+.countdown-box {
+  background: oklch(0.06 0.018 272);
+  border: 1px solid oklch(0.62 0.22 37 / 0.35);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  min-width: 88px;
+  text-align: center;
+  position: relative;
+  box-shadow:
+    0 0 0 1px oklch(0.62 0.22 37 / 0.08),
+    0 4px 24px oklch(0.062 0.018 272 / 0.6),
+    inset 0 1px 0 oklch(1 0 0 / 0.06);
+}
+
+.countdown-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, oklch(0.62 0.22 37 / 0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ── VIP card glow animation ── */
+@keyframes vip-border-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px oklch(0.62 0.22 37 / 0.5),
+      0 0 30px oklch(0.62 0.22 37 / 0.12),
+      0 8px 40px oklch(0.06 0.018 272 / 0.6);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px oklch(0.62 0.22 37 / 0.75),
+      0 0 50px oklch(0.62 0.22 37 / 0.20),
+      0 8px 40px oklch(0.06 0.018 272 / 0.6);
+  }
+}
+
+.vip-card {
+  animation: vip-border-glow 3s ease-in-out infinite;
+  background: linear-gradient(
+    160deg,
+    oklch(0.62 0.22 37 / 0.12) 0%,
+    oklch(0.115 0.015 272) 50%,
+    oklch(0.62 0.22 37 / 0.06) 100%
+  );
+}
+
+/* ── Early Bird badge pulse ── */
+@keyframes pulse-badge {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.75; }
+}
+
+.badge-pulse {
+  animation: pulse-badge 2s ease-in-out infinite;
+}
+
+/* ── Hero gradient overlay ── */
+.hero-overlay {
+  background: linear-gradient(
+    160deg,
+    oklch(0.088 0.012 272 / 0.88) 0%,
+    oklch(0.088 0.012 272 / 0.60) 45%,
+    oklch(0.088 0.012 272 / 0.82) 100%
+  );
+}
+
+/* ── Hero H1 text shadow for crisp legibility over image ── */
+.hero-h1 {
+  text-shadow:
+    0 2px 40px oklch(0.088 0.012 272 / 0.8),
+    0 1px 0 oklch(0.088 0.012 272 / 0.5);
+}
+
+/* ── Accent word in hero ── */
+.hero-accent {
+  background: linear-gradient(
+    90deg,
+    oklch(0.62 0.22 37) 0%,
+    oklch(0.70 0.20 55) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.088 0.012 272);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.62 0.22 37 / 0.5);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.62 0.22 37 / 0.8);
+}
+
+/* ── Module card hover ── */
+.module-card {
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.module-card:hover {
+  border-color: oklch(0.62 0.22 37 / 0.4);
+}
+
+/* ── Focus visible ── */
+:focus-visible {
+  outline: 2px solid oklch(var(--ring));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Selection ── */
+::selection {
+  background: oklch(0.62 0.22 37 / 0.3);
+  color: white;
+}
+
+/* ── Nav link active state ── */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: oklch(var(--primary));
+  transition: width 0.25s ease;
+  border-radius: 1px;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ── Section heading accent — orange underline bar ── */
+.section-accent-bar {
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, oklch(0.62 0.22 37), oklch(0.70 0.20 55));
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+
+/* ── Grain texture overlay ── */
+.grain {
+  position: relative;
+}
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
